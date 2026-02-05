@@ -76,7 +76,7 @@ class Robot:
     
     return (knee_pos, foot_pos)
  def get_leg_joints_positions(self):
-    #legs knee and foot positions
+    #legs knee & foot positions
     l1 = Robot.leg_joint_positions(alpha=-self.legs_rotations[0,0] - 90,beta=self.legs_rotations[0,1]- 90,theta=-self.legs_rotations[0,2],upper_leg_len=self.upper_leg_len,lower_leg_len=self.lower_leg_len,degrees=True)
     l2 = Robot.leg_joint_positions(alpha=self.legs_rotations[1,0] + 90,beta=self.legs_rotations[1,1] - 90,theta=-self.legs_rotations[1,2],upper_leg_len=self.upper_leg_len,lower_leg_len=self.lower_leg_len,degrees=True)
     l3 = Robot.leg_joint_positions(alpha=self.legs_rotations[2,0] + 90,beta=self.legs_rotations[2,1] - 90,theta=-self.legs_rotations[2,2],upper_leg_len=self.upper_leg_len,lower_leg_len=self.lower_leg_len,degrees=True)
