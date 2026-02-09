@@ -1,8 +1,11 @@
 import os
 from PyQt5 import QtWidgets,QtCore
+from animation_player import AnimationPlayer
+from animation import Animation
 class AnimationsPanel(QtWidgets.QWidget):
-    def __init__(self):
+    def __init__(self,animation_player:AnimationPlayer):
         super().__init__()
+        self.animation_player = animation_player
         self.selected_animation_file = ''
         self.play_animation = False
         self.loop_animation = False
@@ -53,11 +56,15 @@ class AnimationsPanel(QtWidgets.QWidget):
     def select_animation(self,animation_file):
         self.selected_animation_label.setText(animation_file.removesuffix('.json'))
         self.selected_animation_file = animation_file
+        self.selected_animation = Animation('animations/'+ self.selected_animation_file)
+        self.animation_player.animation_changed.emit(self.selected_animation)
     def play_button_clicked(self):
         self.play_animation = not self.play_animation
         self.play_pause_animation_button.setText('Play' if self.play_animation else 'Pause') 
+        self.animation_player.is_playing_changed.emit(self.play_animation)
     def replay_button_clicked(self):
         pass
     def loop_animation_checkbox_toggled(self,state):
-        self.loop_animation_checkbox = (state == QtCore.Qt.Checked)
+        self.loop_animation = (state == QtCore.Qt.Checked)
+        self.animation_player.loop_changed.emit(self.loop_animation)
     

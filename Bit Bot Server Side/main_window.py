@@ -6,6 +6,7 @@ from widgets.joystick import Joystick
 import numpy as np
 from inverse_kinematics import inverse_kinematics
 from animations_panel import AnimationsPanel
+from animation_player import AnimationPlayer
 class MainWindow(QtWidgets.QMainWindow):
     def __init__(self,robot:Robot):
         super().__init__()
@@ -40,7 +41,6 @@ class MainWindow(QtWidgets.QMainWindow):
         scroll_area.setWidgetResizable(True)
         scroll_area.setFixedHeight(500) 
         scroll_area.setVerticalScrollBarPolicy(QtCore.Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
-
         slider_container = QtWidgets.QWidget()
         leg_data_layout = QtWidgets.QVBoxLayout(slider_container)
         scroll_area.setWidget(slider_container)
@@ -49,12 +49,16 @@ class MainWindow(QtWidgets.QMainWindow):
         leg_info_title.setStyleSheet("font-weight: bold; font-size: 16px; margin-bottom: 10px;")
         leg_data_layout.addWidget(leg_info_title)
         self.legs_joints_angles_spin_boxes = []
+        self.legs_joints_angles_stacks = []
+        self.legs_joints_angles_labels = []
         self.foot_positions_spin_boxes = []
         for leg in range(4):
             leg_label = QtWidgets.QLabel(f"Leg {leg+1}")
             leg_label.setStyleSheet("font-weight: bold; font-size: 12px; margin-bottom: 10px;")
             leg_data_layout.addWidget(leg_label)
             joints_angles_spin_boxes = []
+            joints_angles_stacks = []
+            joints_angles_labels = []
             feet_positions_spin_boxes = []
             leg_joints_angles_spin_boxes_layout = QtWidgets.QHBoxLayout()
             feet_position_spin_boxes_layout = QtWidgets.QHBoxLayout()
@@ -74,27 +78,51 @@ class MainWindow(QtWidgets.QMainWindow):
             leg_data_layout.addLayout(feet_position_spin_boxes_layout)
             self.foot_positions_spin_boxes.append(feet_positions_spin_boxes)
             for j, joint_name in enumerate(['\u03B1', '\u03B2', '\u03B8']):
+                stack = QtWidgets.QStackedWidget()
                 label = QtWidgets.QLabel(joint_name)
                 spin_box = QtWidgets.QDoubleSpinBox()
                 spin_box.setRange(0, 180)
+                angle_label = QtWidgets.QLabel('1')
                 spin_box.setValue(90 - j *15)
+                stack.addWidget(angle_label)
+                stack.addWidget(spin_box)
                 spin_box.valueChanged.connect(self.update_angles)
                 spin_box_layout = QtWidgets.QVBoxLayout()
                 spin_box_layout.addWidget(label)
-                spin_box_layout.addWidget(spin_box)
+                spin_box_layout.addWidget(stack)
                 leg_joints_angles_spin_boxes_layout.addLayout(spin_box_layout)
                 joints_angles_spin_boxes.append(spin_box)
+                joints_angles_stacks.append(stack)
+                joints_angles_labels.append(angle_label)
             joints_angles_label = QtWidgets.QLabel('Joints Angels :')
             leg_data_layout.addWidget(joints_angles_label)
             leg_data_layout.addLayout(leg_joints_angles_spin_boxes_layout)
             self.legs_joints_angles_spin_boxes.append(joints_angles_spin_boxes)
+            self.legs_joints_angles_labels.append(joints_angles_labels)
+            self.legs_joints_angles_stacks.append(joints_angles_stacks)
 
         control_layout.addStretch()
         
         
+        # Create the thread
+        self.animation_thread = QtCore.QThread()
+        
+        # Create the worker
+        self.animation_player = AnimationPlayer(
+            delta_time=1/60,
+            play_speed=1.0,
+            animation=None,
+            loop=False,
+            is_playing=False,
+        )
+        
+        # Move worker to thread
+        self.animation_player.moveToThread(self.animation_thread)
+        self.animation_thread.started.connect(self.animation_player.run)
+        self.animation_player.pose_changed.connect(self.on_pose_changed)
         # --- Setup The Animations Panel ---
         
-        self.animations_panel = AnimationsPanel()
+        self.animations_panel = AnimationsPanel(self.animation_player)
         control_layout.addWidget(self.animations_panel)
         
         control_layout.addStretch()
@@ -121,6 +149,24 @@ class MainWindow(QtWidgets.QMainWindow):
         self.render()
         self.update_angles()
         self.update_feet_positions()
+        self.animation_thread.start()
+        self.animation_player.is_playing_changed.connect(self.animation_is_playing_changed)
+        self.set_manual_mode()
+        
+    
+    @QtCore.pyqtSlot(list, list, list, list)
+    def on_pose_changed(self, l1, l2, l3, l4):
+       self.robot.legs_rotations[0] = l1
+       self.robot.legs_rotations[1] = l2
+       self.robot.legs_rotations[2] = l3
+       self.robot.legs_rotations[3] = l4
+       for i in range(3):
+           self.legs_joints_angles_labels[0][i].setText(str(l1[i]))
+           self.legs_joints_angles_labels[1][i].setText(str(l2[i]))
+           self.legs_joints_angles_labels[2][i].setText(str(l3[i]))
+           self.legs_joints_angles_labels[3][i].setText(str(l4[i]))
+       self.render()
+
 
     def update_angles(self):
         for leg_index in range(4):
@@ -164,3 +210,18 @@ class MainWindow(QtWidgets.QMainWindow):
         self.render()
     def refresh_animation_panel():
         pass
+    def set_animation_mode(self):
+     for stacks in self.legs_joints_angles_stacks:
+         for stack in stacks:
+             stack.setCurrentIndex(0)
+
+    def set_manual_mode(self):
+     for stacks in self.legs_joints_angles_stacks:
+         for stack in stacks:
+             stack.setCurrentIndex(1)  
+    @QtCore.pyqtSlot(bool)
+    def animation_is_playing_changed(self,is_playing):
+        if is_playing:
+           self.set_animation_mode()
+        else:
+            self.set_manual_mode()
