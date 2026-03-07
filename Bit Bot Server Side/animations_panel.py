@@ -63,7 +63,7 @@ class AnimationsPanel(QtWidgets.QWidget):
         self.play_pause_animation_button.setText('Play' if self.play_animation else 'Pause') 
         self.animation_player.is_playing_changed.emit(self.play_animation)
     def replay_button_clicked(self):
-        pass
+        self.animation_player.replay()
     def loop_animation_checkbox_toggled(self,state):
         self.loop_animation = (state == QtCore.Qt.Checked)
         self.animation_player.loop_changed.emit(self.loop_animation)

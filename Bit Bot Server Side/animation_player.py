@@ -66,7 +66,10 @@ class AnimationPlayer(QtCore.QObject):
         if len(a) != len(b):
             raise ValueError("Lists must have the same length")
         
-        return [ai + (bi - ai) * t for ai, bi in zip(a, b)]
+        return [round(ai + (bi - ai) * t,2) for ai, bi in zip(a, b)]
+      def replay(self):
+          self.animation_time = 0
+          self.next_key_frame_index = 1
       
       @QtCore.pyqtSlot()
       def run(self):    

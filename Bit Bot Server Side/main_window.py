@@ -7,6 +7,7 @@ import numpy as np
 from inverse_kinematics import inverse_kinematics
 from animations_panel import AnimationsPanel
 from animation_player import AnimationPlayer
+from socket_server import SocketServer
 class MainWindow(QtWidgets.QMainWindow):
     def __init__(self,robot:Robot):
         super().__init__()
@@ -20,6 +21,8 @@ class MainWindow(QtWidgets.QMainWindow):
 
         main_layout = QtWidgets.QHBoxLayout(central_widget)    
 
+        self.socket_thread = SocketServer()
+        self.socket_thread.start()
         # --- Right: Control panel ---
         control_panel = QtWidgets.QFrame()
         control_panel.setFrameShape(QtWidgets.QFrame.StyledPanel)
@@ -81,7 +84,12 @@ class MainWindow(QtWidgets.QMainWindow):
                 stack = QtWidgets.QStackedWidget()
                 label = QtWidgets.QLabel(joint_name)
                 spin_box = QtWidgets.QDoubleSpinBox()
-                spin_box.setRange(0, 180)
+                if joint_name == '\u03B1':
+                 spin_box.setRange(0, 80)
+                elif joint_name == '\u03B2':
+                 spin_box.setRange(10,160)
+                else :
+                 spin_box.setRange(50,140)
                 angle_label = QtWidgets.QLabel('1')
                 spin_box.setValue(90 - j *15)
                 stack.addWidget(angle_label)
@@ -110,7 +118,7 @@ class MainWindow(QtWidgets.QMainWindow):
         # Create the worker
         self.animation_player = AnimationPlayer(
             delta_time=1/60,
-            play_speed=1.0,
+            play_speed=3,
             animation=None,
             loop=False,
             is_playing=False,
@@ -139,7 +147,7 @@ class MainWindow(QtWidgets.QMainWindow):
                 self.plotter.add_mesh(self.robot.legs_joints_spheres[i][j],color='black',show_edges=False)
             self.plotter.add_mesh(self.robot.legs_joints_connection_lines[i][0],line_width=20,color=self.upper_leg_color)
             self.plotter.add_mesh(self.robot.legs_joints_connection_lines[i][1],line_width=20,color=self.lower_leg_color)
-        self.plotter.add_mesh(pv.Plane(j_size=1000,i_size=1000,center=(0,0,250)),show_edges=True,color='purple')
+        self.ground_plane_actor = self.plotter.add_mesh(pv.Plane(j_size=1000,i_size=1000,center=(0,0,0)),show_edges=True,color='purple')
         self.plotter.add_mesh(pv.Text3D('L1',center=(107.5,-89.5,-50),normal=(-1,0,0),depth=5,height=20,width=30))
         self.plotter.add_mesh(pv.Text3D('L2',center=(107.5,89.5,-50),normal=(-1,0,0),depth=5,height=20,width=30))
         self.plotter.add_mesh(pv.Text3D('L3',center=(-107.5,-89.5,-50),normal=(-1,0,0),depth=5,height=20,width=30))
@@ -165,6 +173,7 @@ class MainWindow(QtWidgets.QMainWindow):
            self.legs_joints_angles_labels[1][i].setText(str(l2[i]))
            self.legs_joints_angles_labels[2][i].setText(str(l3[i]))
            self.legs_joints_angles_labels[3][i].setText(str(l4[i]))
+       self.socket_thread.send_data_signal.emit([x for row in self.robot.legs_rotations for x in row])
        self.render()
 
 
@@ -175,7 +184,7 @@ class MainWindow(QtWidgets.QMainWindow):
                 self.foot_positions_spin_boxes[leg_index][i].blockSignals(True)
                 self.foot_positions_spin_boxes[leg_index][i].setValue(float(self.robot.get_leg_joints_positions()[leg_index,2,0,i]))
                 self.foot_positions_spin_boxes[leg_index][i].blockSignals(False)
-
+        self.socket_thread.send_data_signal.emit([x for row in self.robot.legs_rotations for x in row])
         self.render()
     
     def update_feet_positions(self):
@@ -187,18 +196,24 @@ class MainWindow(QtWidgets.QMainWindow):
                 self.legs_joints_angles_spin_boxes[leg_index][joint_index].blockSignals(True)
                 self.legs_joints_angles_spin_boxes[leg_index][joint_index].setValue(self.robot.legs_rotations[leg_index][joint_index])
                 self.legs_joints_angles_spin_boxes[leg_index][joint_index].blockSignals(False)
+        self.socket_thread.send_data_signal.emit([x for row in self.robot.legs_rotations for x in row])
         self.render()
         
     def render(self):
         foot_positions = self.robot.get_leg_joints_positions()
-        for i in range(4):
+        camera_dz = -self.ground_plane_actor.GetPosition()[2]
+        self.ground_plane_actor.SetPosition(0,0,0)
+        for i in range(4): 
             for j in range(3):
-                self.robot.legs_joints_spheres[i][j].translate(foot_positions[i,j] - self.robot.legs_joints_spheres[i][j].center,inplace=True)
+              self.robot.legs_joints_spheres[i][j].translate(foot_positions[i,j] - self.robot.legs_joints_spheres[i][j].center,inplace=True)
+              if foot_positions[i,j][0][2] > self.ground_plane_actor.GetPosition()[2]:
+                 self.ground_plane_actor.SetPosition(0,0,foot_positions[i,j][0][2] + 10)
             self.robot.legs_joints_connection_lines[i][0].points = np.array([np.ravel(foot_positions[i,0]),np.ravel(foot_positions[i,1])])
-            self.robot.legs_joints_connection_lines[i][1].points = np.array([np.ravel(foot_positions[i,1]),np.ravel(foot_positions[i,2])])
-            
-            
-        self.plotter.update()
+            self.robot.legs_joints_connection_lines[i][1].points = np.array([np.ravel(foot_positions[i,1]),np.ravel(foot_positions[i,2])]) 
+        camera_dz += self.ground_plane_actor.GetPosition()[2]
+        self.plotter.camera.position = (self.plotter.camera.position[0],self.plotter.camera.position[1],self.plotter.camera.position[2] + camera_dz)
+        self.plotter.camera.focal_point = (self.plotter.camera.focal_point[0],self.plotter.camera.focal_point[1],self.plotter.camera.focal_point[2] + camera_dz)
+        self.plotter.render()
 
     def update_color(self):
         body_color_text = self.body_color_input.text().strip()
