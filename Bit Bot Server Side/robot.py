@@ -9,7 +9,7 @@ class Robot:
     self.height = height
     self.upper_leg_len = upper_leg_len
     self.lower_leg_len = lower_leg_len
-    self.legs_rotations = np.array([[0,45,45],[0,45,45],[0,45,45],[0,45,45]])
+    self.legs_rotations = np.array([[0,90,70],[0,90,70],[0,90,70],[0,90,70]])
     self.body_box = pv.Box((-self.length / 2 -80,self.length / 2 +80,-self.width /2,self.width /2,-self.height /2,self.height /2))
     self.legs_joints_spheres = []
     self.legs_joints_connection_lines = []

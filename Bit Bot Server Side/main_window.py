@@ -85,13 +85,18 @@ class MainWindow(QtWidgets.QMainWindow):
                 label = QtWidgets.QLabel(joint_name)
                 spin_box = QtWidgets.QDoubleSpinBox()
                 if joint_name == '\u03B1':
-                 spin_box.setRange(0, 80)
+                 spin_box.setRange(0, 100)
                 elif joint_name == '\u03B2':
-                 spin_box.setRange(10,160)
+                 spin_box.setRange(10,170)
                 else :
-                 spin_box.setRange(50,140)
+                 spin_box.setRange(70,150)
                 angle_label = QtWidgets.QLabel('1')
-                spin_box.setValue(90 - j *15)
+                if j == 0:
+                 spin_box.setValue(0)
+                elif j == 1:
+                 spin_box.setValue(90)
+                else :
+                 spin_box.setValue(70)
                 stack.addWidget(angle_label)
                 stack.addWidget(spin_box)
                 spin_box.valueChanged.connect(self.update_angles)
@@ -188,6 +193,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.render()
     
     def update_feet_positions(self):
+        """
         for leg_index in range(4):
             feet_positions = [self.foot_positions_spin_boxes[leg_index][i].value() for i in range(3)]
             self.robot.legs_rotations[leg_index] = list(inverse_kinematics(feet_positions[0],feet_positions[1],feet_positions[2],self.robot.upper_leg_len,self.robot.lower_leg_len))
@@ -197,6 +203,7 @@ class MainWindow(QtWidgets.QMainWindow):
                 self.legs_joints_angles_spin_boxes[leg_index][joint_index].setValue(self.robot.legs_rotations[leg_index][joint_index])
                 self.legs_joints_angles_spin_boxes[leg_index][joint_index].blockSignals(False)
         self.socket_thread.send_data_signal.emit([x for row in self.robot.legs_rotations for x in row])
+        """
         self.render()
         
     def render(self):
