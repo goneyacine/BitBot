@@ -1,6 +1,6 @@
 {
   "animation_type": "joints_angles",
-  "duration":20,
+  "duration":10,
   "key_frames": [
     {
       "index": 0,
@@ -14,7 +14,7 @@
     },
     {
       "index": 1,
-      "time": 15,
+      "time": 5,
       "angles": {
         "L1": [94,138,90],
         "L2": [100,57,90],
@@ -25,7 +25,7 @@
     ,
     {
       "index": 2,
-      "time": 20,
+      "time": 10,
       "angles": {
         "L1": [94, 138, 90],
         "L2": [100, 57,90],
