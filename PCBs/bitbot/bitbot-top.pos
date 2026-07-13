@@ -1,0 +1,57 @@
+### Footprint positions - created on 2026-07-07T05:10:33+0100 ###
+### Printed by KiCad version 9.0.3
+## Unit = mm, Angle = deg.
+## Side : top
+# Ref       Val                           Package                                                        PosX       PosY       Rot  Side
+3.3V_POWER  3.3V_POWER                    LED_0805_2012Metric                                        260.4500   -91.6000  -90.0000  top
+5V_POWER    5V_POWER                      LED_0805_2012Metric                                        259.7250   -42.0750  -90.0000  top
+BOOT        TS-1088-AR02016               SW_TS-1088-AR02016                                         238.0000   -45.0000  -90.0000  top
+C1          1u                            C_1206_3216Metric                                          259.9000   -86.3000   90.0000  top
+C2          1u                            C_1206_3216Metric                                          266.8000   -86.7000   90.0000  top
+C3          100n                          C_1206_3216Metric                                          198.9375   -41.8400   90.0000  top
+C4          10u                           C_1206_3216Metric                                          196.3375   -41.7900   90.0000  top
+C5          1u                            C_1206_3216Metric                                          197.5250   -53.4750  -90.0000  top
+C6          1u                            C_1206_3216Metric                                          253.4000  -100.0000  180.0000  top
+C7          1u                            C_1206_3216Metric                                          253.3500   -93.2000  180.0000  top
+C8          100n                          C_1206_3216Metric                                          204.4300   -81.2600  -90.0000  top
+C9          100n                          C_1206_3216Metric                                          200.7375   -84.6425    0.0000  top
+C10         100n                          C_1206_3216Metric                                          205.5900   -84.8700  180.0000  top
+C11         1u                            C_1206_3216Metric                                          197.2000   -72.0000  -90.0000  top
+C12         100n                          C_1206_3216Metric                                          186.5700   -65.3800  -90.0000  top
+C13         1000u                         CP_Elec_10x10.5                                            263.4625   -58.1700  -90.0000  top
+EN          TS-1088-AR02016               SW_TS-1088-AR02016                                         194.0250   -53.4750  -90.0000  top
+GND         Conn_01x16                    PinHeader_1x16_P2.54mm_Vertical                            253.7500   -89.7800  180.0000  top
+J1          Conn_01x08                    PinHeader_1x08_P2.54mm_Vertical                            241.0000   -88.3800    0.0000  top
+J2          USB_B_Micro                   USB_Micro-B_Amphenol_10104110_Horizontal                   177.4500   -65.7000  -90.0000  top
+J3          Conn_02x08_Counter_Clockwise  PinHeader_2x08_P2.54mm_Vertical                            226.6025   -42.5600    0.0000  top
+J4          Conn_01x08                    PinHeader_1x08_P2.54mm_Vertical                            188.1700   -60.2800  180.0000  top
+J5          Conn_01x02                    PhoenixContact_MSTBVA_2,5_2-G-5,08_1x02_P5.08mm_Vertical   263.9350   -79.4600   90.0000  top
+PWM         Conn_01x16                    PinHeader_1x16_P2.54mm_Vertical                            246.2000   -89.7800  180.0000  top
+R1          4.7K                          R_1206_3216Metric                                          194.4250   -49.0000  180.0000  top
+R2          10k                           R_1206_3216Metric                                          235.1700   -45.0000   90.0000  top
+R3          10k                           R_1206_3216Metric                                          226.8300   -64.9425   90.0000  top
+R4          10k                           R_1206_3216Metric                                          229.3300   -76.4425  -90.0000  top
+R5          10k                           R_1206_3216Metric                                          229.8300   -80.7000  180.0000  top
+R6          10k                           R_1206_3216Metric                                          236.0800   -80.7000  180.0000  top
+R7          10k                           R_1206_3216Metric                                          241.6000   -80.6000  180.0000  top
+R8          10k                           R_1206_3216Metric                                          239.5800   -62.1925    0.0000  top
+R9          10k                           R_1206_3216Metric                                          204.4500   -88.5000    0.0000  top
+R10         100K                          R_1206_3216Metric                                          206.4500   -69.7500    0.0000  top
+R11         100K                          R_1206_3216Metric                                          210.2000   -72.5000  -90.0000  top
+R12         4.7K                          R_1206_3216Metric                                          207.0200   -77.4800    0.0000  top
+R13         4.7K                          R_1206_3216Metric                                          204.7000   -73.5000   90.0000  top
+R14         4.7K                          R_1206_3216Metric                                          200.8000   -63.8000   90.0000  top
+R15         4.7K                          R_1206_3216Metric                                          203.6000   -63.8625  -90.0000  top
+R16         10k                           R_1206_3216Metric                                          238.0800   -57.6925    0.0000  top
+R17         180                           R_1206_3216Metric                                          264.2000   -91.6000    0.0000  top
+R18         300                           R_1206_3216Metric                                          256.1000   -42.6750  180.0000  top
+SCL         Conn_01x08                    PinHeader_1x08_P2.54mm_Vertical                            221.2000   -62.2400    0.0000  top
+U1          AP2112K-3.3                   SOT-23-5                                                   263.4000   -86.2000  180.0000  top
+U2          ESP32-S3-WROOM-1              ESP32-S3-WROOM-1                                           210.5660   -45.9104    0.0000  top
+U3          PCA9685BS                     QFN-28-1EP_6x6mm_P0.65mm_EP4.25x4.25mm                     236.3800   -69.4000   90.0000  top
+U4          ICM-20948                     InvenSense_QFN-24_3x3mm_P0.4mm                             201.0500   -81.0000    0.0000  top
+U5          ME6211C18M5                   SOT-23-5                                                   254.0000   -96.6000  -90.0000  top
+U6          PCA9306DC1                    VSSOP-8_2.3x2mm_P0.5mm                                     200.4500   -72.0000   90.0000  top
+U7          USBLC6-2SC6                   SOT-23-6                                                   183.3250   -65.3250   90.0000  top
+V+          Conn_01x16                    PinHeader_1x16_P2.54mm_Vertical                            250.0000   -89.7300  180.0000  top
+## End

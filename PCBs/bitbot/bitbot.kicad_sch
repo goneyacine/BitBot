@@ -3546,27 +3546,23 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Mechanical:MountingHole_Pad_MP"
-			(pin_numbers
-				(hide yes)
-			)
+		(symbol "Mechanical:MountingHole"
 			(pin_names
 				(offset 1.016)
-				(hide yes)
 			)
 			(exclude_from_sim yes)
 			(in_bom no)
 			(on_board yes)
 			(property "Reference" "H"
-				(at 0 6.35 0)
+				(at 0 5.08 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
 				)
 			)
-			(property "Value" "MountingHole_Pad_MP"
-				(at 0 4.445 0)
+			(property "Value" "MountingHole"
+				(at 0 3.175 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -3591,7 +3587,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Mounting Hole with connection as pad named MP"
+			(property "Description" "Mounting Hole without connection"
 				(at 0 0 0)
 				(effects
 					(font
@@ -3609,7 +3605,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "MountingHole*Pad*"
+			(property "ki_fp_filters" "MountingHole*"
 				(at 0 0 0)
 				(effects
 					(font
@@ -3618,9 +3614,9 @@
 					(hide yes)
 				)
 			)
-			(symbol "MountingHole_Pad_MP_0_1"
+			(symbol "MountingHole_0_1"
 				(circle
-					(center 0 1.27)
+					(center 0 0)
 					(radius 1.27)
 					(stroke
 						(width 1.27)
@@ -3628,26 +3624,6 @@
 					)
 					(fill
 						(type none)
-					)
-				)
-			)
-			(symbol "MountingHole_Pad_MP_1_1"
-				(pin input line
-					(at 0 -2.54 90)
-					(length 2.54)
-					(name "MP"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "MP"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
 					)
 				)
 			)
@@ -6646,6 +6622,17 @@
 		)
 		(uuid "62e6e7f0-e1cf-40a0-b850-7ed717991fa2")
 	)
+	(text "Debug"
+		(exclude_from_sim no)
+		(at 289.814 94.234 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(color 2 67 255 1)
+			)
+		)
+		(uuid "644f44c4-a69d-46c0-a31e-2cd9db2a26b6")
+	)
 	(text "MCU"
 		(exclude_from_sim no)
 		(at 100.584 91.44 0)
@@ -6678,6 +6665,17 @@
 			)
 		)
 		(uuid "ab52eac2-789b-4149-86d6-c94c594086a3")
+	)
+	(text "Mounting Holes\n"
+		(exclude_from_sim no)
+		(at 305.816 143.002 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(color 2 67 255 1)
+			)
+		)
+		(uuid "b8c3b59d-05c8-4121-8fce-77d632a3ab1e")
 	)
 	(text "MCU BOOT Button\n"
 		(exclude_from_sim no)
@@ -6834,6 +6832,26 @@
 	)
 	(text_box ""
 		(exclude_from_sim no)
+		(at 276.86 137.795 0)
+		(size 62.23 34.29)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "8ecf27a8-0ae4-4edf-a3fd-f4da6b493431")
+	)
+	(text_box ""
+		(exclude_from_sim no)
 		(at 212.09 99.06 0)
 		(size 53.34 34.29)
 		(margins 0.9525 0.9525 0.9525 0.9525)
@@ -6871,6 +6889,26 @@
 			(justify left top)
 		)
 		(uuid "b745b287-62c7-41b2-84a1-de72370477b8")
+	)
+	(text_box ""
+		(exclude_from_sim no)
+		(at 267.081 89.535 0)
+		(size 47.244 43.815)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "c7f54dfb-85c0-47d8-a7a9-fd0d1689d1a6")
 	)
 	(text_box ""
 		(exclude_from_sim no)
@@ -7323,12 +7361,24 @@
 		(uuid "fbbe97c4-4a29-4f37-acf0-b5a32e11bb6f")
 	)
 	(no_connect
+		(at 85.09 139.7)
+		(uuid "28c3bfaa-c800-486a-ab1c-d175ff1cf211")
+	)
+	(no_connect
+		(at 288.29 119.38)
+		(uuid "3d93001f-62c1-47d4-ad47-ea0ba079673e")
+	)
+	(no_connect
 		(at 118.11 111.76)
 		(uuid "3de16b08-90e7-463a-a233-508f7e94e7b5")
 	)
 	(no_connect
 		(at 116.84 129.54)
 		(uuid "577c82a9-c86e-4d9a-85e6-5d9a83b1f087")
+	)
+	(no_connect
+		(at 288.29 121.92)
+		(uuid "60258e91-8fd0-4cba-8f6a-0e0615dd57ff")
 	)
 	(no_connect
 		(at 116.84 124.46)
@@ -7856,7 +7906,7 @@
 	)
 	(wire
 		(pts
-			(xy 147.32 157.48) (xy 156.21 157.48)
+			(xy 288.29 106.68) (xy 297.18 106.68)
 		)
 		(stroke
 			(width 0)
@@ -8216,6 +8266,16 @@
 	)
 	(wire
 		(pts
+			(xy 288.29 114.3) (xy 297.18 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "412f715a-9350-48d1-98d9-1aa1185b80d2")
+	)
+	(wire
+		(pts
 			(xy 53.34 242.57) (xy 57.15 242.57)
 		)
 		(stroke
@@ -8293,16 +8353,6 @@
 			(type default)
 		)
 		(uuid "46e2152f-ed57-48a4-ba11-a5934f9c7571")
-	)
-	(wire
-		(pts
-			(xy 281.94 41.91) (xy 290.83 41.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "478c0c2a-c7af-4e69-bb04-f3f1ea5aa5ef")
 	)
 	(wire
 		(pts
@@ -8456,7 +8506,7 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 156.21) (xy 191.77 156.21)
+			(xy 288.29 109.22) (xy 297.18 109.22)
 		)
 		(stroke
 			(width 0)
@@ -8746,16 +8796,6 @@
 	)
 	(wire
 		(pts
-			(xy 281.94 49.53) (xy 290.83 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6dbe08c5-6756-4830-9ca2-b16275110044")
-	)
-	(wire
-		(pts
 			(xy 290.83 74.93) (xy 294.64 74.93)
 		)
 		(stroke
@@ -9016,7 +9056,7 @@
 	)
 	(wire
 		(pts
-			(xy 147.32 148.59) (xy 156.21 148.59)
+			(xy 288.29 104.14) (xy 297.18 104.14)
 		)
 		(stroke
 			(width 0)
@@ -9306,16 +9346,6 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 139.7) (xy 85.09 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "95e22b75-988d-47fb-80f8-15e0a2f3a42b")
-	)
-	(wire
-		(pts
 			(xy 41.91 34.29) (xy 44.45 34.29)
 		)
 		(stroke
@@ -9526,7 +9556,7 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 163.83) (xy 191.77 163.83)
+			(xy 288.29 111.76) (xy 297.18 111.76)
 		)
 		(stroke
 			(width 0)
@@ -9863,6 +9893,16 @@
 			(type default)
 		)
 		(uuid "bbbf3299-491f-4a7a-bf72-2f846a8e013f")
+	)
+	(wire
+		(pts
+			(xy 288.29 116.84) (xy 297.18 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bc3466f4-28ed-4a56-99c1-25119060dd6f")
 	)
 	(wire
 		(pts
@@ -10466,16 +10506,6 @@
 	)
 	(wire
 		(pts
-			(xy 147.32 165.1) (xy 156.21 165.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ebaa1d0b-17af-461c-98e2-3ccf10bd2fa4")
-	)
-	(wire
-		(pts
 			(xy 121.92 109.22) (xy 115.57 109.22)
 		)
 		(stroke
@@ -10764,16 +10794,6 @@
 		)
 		(uuid "06cbd458-16df-4e95-a5c3-4b76bebce008")
 	)
-	(label "MPU_A0"
-		(at 156.21 165.1 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0a7a81b5-d2da-4f70-a9af-2b24df72ea83")
-	)
 	(label "IO12"
 		(at 80.01 142.24 0)
 		(effects
@@ -10845,7 +10865,7 @@
 		(uuid "1cd68c78-480d-4825-ac17-1db2b197ac57")
 	)
 	(label "MPU_SCL"
-		(at 191.77 156.21 0)
+		(at 297.18 109.22 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11073,16 +11093,6 @@
 			(justify left bottom)
 		)
 		(uuid "3faa38fb-c6d3-4254-894f-d87e57d58edf")
-	)
-	(label "IO11"
-		(at 80.01 139.7 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "405538b3-42cf-4e5e-85c2-7c91fb596b36")
 	)
 	(label "PCA_PWM_12"
 		(at 162.56 237.49 0)
@@ -11355,7 +11365,7 @@
 		(uuid "711cd6e8-33d3-48bf-97b5-d9bd297f3859")
 	)
 	(label "MPU_SDA"
-		(at 191.77 163.83 0)
+		(at 297.18 111.76 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11365,7 +11375,7 @@
 		(uuid "72ab7ef1-b7d8-4baa-b3e9-ba7931d52d8c")
 	)
 	(label "MPU_INT1"
-		(at 156.21 157.48 0)
+		(at 297.18 106.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11393,6 +11403,16 @@
 			(justify left bottom)
 		)
 		(uuid "770f23cf-5054-41a4-a207-dabf4b6ca64b")
+	)
+	(label "SDA"
+		(at 297.18 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7946d95f-21e5-4ae7-8c74-aba30bd3ec33")
 	)
 	(label "PCA_PWM_8"
 		(at 162.56 227.33 0)
@@ -11463,16 +11483,6 @@
 			(justify left bottom)
 		)
 		(uuid "89da494b-977b-4ea7-8075-c6b4ae4e52dc")
-	)
-	(label "SDA"
-		(at 290.83 49.53 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8ef26d72-e7a5-419e-86d8-80aa3a19f042")
 	)
 	(label "PCA_A3"
 		(at 57.15 228.6 0)
@@ -11705,7 +11715,7 @@
 		(uuid "bd080ef2-abbf-4112-bc74-d182a04e198e")
 	)
 	(label "MPU_FSYNC"
-		(at 156.21 148.59 0)
+		(at 297.18 104.14 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11713,6 +11723,16 @@
 			(justify left bottom)
 		)
 		(uuid "c09e504d-578c-4f70-a8ff-78d3016c2990")
+	)
+	(label "SCL"
+		(at 297.18 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c1c44e43-6e35-43bd-9fee-0a8b693a3003")
 	)
 	(label "PCA_PWM_12"
 		(at 222.25 234.95 0)
@@ -11854,16 +11874,6 @@
 		)
 		(uuid "db80aaef-226c-4122-b857-2a728fb9d01b")
 	)
-	(label "SCL"
-		(at 290.83 41.91 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "dca2b2ec-0601-4edc-a949-cd7ba9d1ba43")
-	)
 	(label "PCA_PWM_7"
 		(at 162.56 224.79 0)
 		(effects
@@ -12004,7 +12014,7 @@
 		)
 		(uuid "fb73f04c-d5f6-40e2-8f2e-a58640c76b3b")
 	)
-	(label "PCA_A0"
+	(label "MPU_A0"
 		(at 167.64 135.89 0)
 		(effects
 			(font
@@ -12033,71 +12043,6 @@
 			(justify left bottom)
 		)
 		(uuid "fff999e4-1ec1-4593-adf6-dc93f532f561")
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole_Pad_MP")
-		(at 144.78 157.48 90)
-		(unit 1)
-		(exclude_from_sim yes)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "0009ba08-d45d-4eda-b906-178bf9768203")
-		(property "Reference" "H2"
-			(at 143.51 153.924 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MountingHole_Pad_MP"
-			(at 143.51 153.67 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.5mm_Pad"
-			(at 144.78 157.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 144.78 157.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole with connection as pad named MP"
-			(at 144.78 157.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "MP"
-			(uuid "58e87664-ab58-46ac-bd93-48d1c8194022")
-		)
-		(instances
-			(project "bitbot"
-				(path "/1faca576-7eeb-4809-bbb6-e9f31ebe8a5e"
-					(reference "H2")
-					(unit 1)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12661,7 +12606,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
 			(at 49.53 242.57 0)
 			(effects
 				(font
@@ -12885,7 +12830,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
 			(at 49.53 200.66 0)
 			(effects
 				(font
@@ -13171,7 +13116,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "1b232038-79bd-48ed-bfd4-e78a411c4dad")
 		(property "Reference" "#PWR055"
 			(at 294.64 74.93 0)
@@ -13182,13 +13126,12 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5V"
-			(at 287.02 74.9299 90)
+		(property "Value" "VIN"
+			(at 284.48 74.676 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -14423,7 +14366,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "4512ef26-3d4d-4b58-b394-2d6d4163feff")
 		(property "Reference" "#PWR058"
 			(at 267.97 73.66 0)
@@ -14434,12 +14376,13 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5V"
-			(at 267.97 64.77 0)
+		(property "Value" "VIN"
+			(at 266.446 65.786 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -14903,71 +14846,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Mechanical:MountingHole_Pad_MP")
-		(at 180.34 163.83 90)
-		(unit 1)
-		(exclude_from_sim yes)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "5934be1c-5335-4823-a7a0-074b37ca3831")
-		(property "Reference" "H5"
-			(at 179.07 160.274 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MountingHole_Pad_MP"
-			(at 179.07 160.02 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.5mm_Pad"
-			(at 180.34 163.83 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 180.34 163.83 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole with connection as pad named MP"
-			(at 180.34 163.83 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "MP"
-			(uuid "3ecd1642-1732-48ab-8b0e-dc9c24ed5059")
-		)
-		(instances
-			(project "bitbot"
-				(path "/1faca576-7eeb-4809-bbb6-e9f31ebe8a5e"
-					(reference "H5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 227.33 73.66 270)
 		(unit 1)
@@ -15052,7 +14930,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "5de2ece7-df53-450d-9125-f30f0403cbbb")
 		(property "Reference" "#PWR09"
 			(at 187.96 35.56 0)
@@ -15063,12 +14940,13 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5V"
-			(at 187.96 26.67 0)
+		(property "Value" "VIN"
+			(at 186.436 27.686 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -15489,7 +15367,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
 			(at 49.53 210.82 0)
 			(effects
 				(font
@@ -15769,7 +15647,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "68ffa341-2b1f-4fde-b82a-1f387308cedf")
 		(property "Reference" "#PWR064"
 			(at 316.23 68.58 0)
@@ -15780,12 +15657,13 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5V"
-			(at 316.23 59.69 0)
+		(property "Value" "VIN"
+			(at 314.96 60.452 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -16109,7 +15987,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "VIN"
 			(at 243.84 151.1299 90)
 			(effects
 				(font
@@ -16869,6 +16747,70 @@
 		)
 	)
 	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 290.83 154.94 0)
+		(unit 1)
+		(exclude_from_sim yes)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7f830b7f-068c-4d59-8119-7c7b94d1e736")
+		(property "Reference" "H2"
+			(at 293.37 153.6699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 293.37 156.2099 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_4.3mm_M4"
+			(at 290.83 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 290.83 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 290.83 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "bitbot"
+				(path "/1faca576-7eeb-4809-bbb6-e9f31ebe8a5e"
+					(reference "H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 175.26 49.53 0)
 		(unit 1)
@@ -17080,71 +17022,6 @@
 			(project ""
 				(path "/1faca576-7eeb-4809-bbb6-e9f31ebe8a5e"
 					(reference "#PWR020")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole_Pad_MP")
-		(at 279.4 41.91 90)
-		(unit 1)
-		(exclude_from_sim yes)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "8861bb01-5a93-46d5-a54d-8fcca85342b4")
-		(property "Reference" "H6"
-			(at 278.13 38.354 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MountingHole_Pad_MP"
-			(at 278.13 38.1 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.5mm_Pad"
-			(at 279.4 41.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 279.4 41.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole with connection as pad named MP"
-			(at 279.4 41.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "MP"
-			(uuid "9ad21352-0c28-47b7-aec3-b9cbe4f1a4e7")
-		)
-		(instances
-			(project "bitbot"
-				(path "/1faca576-7eeb-4809-bbb6-e9f31ebe8a5e"
-					(reference "H6")
 					(unit 1)
 				)
 			)
@@ -17575,7 +17452,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
 			(at 160.02 138.43 0)
 			(effects
 				(font
@@ -17724,7 +17601,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "RF_Module:ESP32-S3-WROOM-1-N16R8"
+		(property "Footprint" "RF_Module:ESP32-S3-WROOM-1"
 			(at 100.33 127 0)
 			(effects
 				(font
@@ -18899,71 +18776,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Mechanical:MountingHole_Pad_MP")
-		(at 279.4 49.53 90)
-		(unit 1)
-		(exclude_from_sim yes)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "a7860c26-6bed-4d46-a56b-e575d29b94c5")
-		(property "Reference" "H7"
-			(at 278.13 45.974 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MountingHole_Pad_MP"
-			(at 278.13 45.72 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.5mm_Pad"
-			(at 279.4 49.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 279.4 49.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole with connection as pad named MP"
-			(at 279.4 49.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "MP"
-			(uuid "b63f57cd-3db8-4877-a206-7ee55a141876")
-		)
-		(instances
-			(project "bitbot"
-				(path "/1faca576-7eeb-4809-bbb6-e9f31ebe8a5e"
-					(reference "H7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3.3V")
 		(at 100.33 73.66 0)
 		(unit 1)
@@ -19030,71 +18842,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Mechanical:MountingHole_Pad_MP")
-		(at 180.34 156.21 90)
-		(unit 1)
-		(exclude_from_sim yes)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "a9487bc9-e813-4156-b2dd-84506eac2de8")
-		(property "Reference" "H4"
-			(at 179.07 152.654 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MountingHole_Pad_MP"
-			(at 179.07 152.4 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.5mm_Pad"
-			(at 180.34 156.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 180.34 156.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole with connection as pad named MP"
-			(at 180.34 156.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "MP"
-			(uuid "d5622b29-ca82-402e-bd04-9bcd624d84e9")
-		)
-		(instances
-			(project "bitbot"
-				(path "/1faca576-7eeb-4809-bbb6-e9f31ebe8a5e"
-					(reference "H4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+5V")
 		(at 234.95 72.39 0)
 		(unit 1)
@@ -19102,7 +18849,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "a96bd433-b340-44f2-9581-3c899a6b9570")
 		(property "Reference" "#PWR046"
 			(at 234.95 76.2 0)
@@ -19113,12 +18859,13 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5V"
-			(at 234.95 67.31 0)
+		(property "Value" "VIN"
+			(at 233.934 67.564 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -19222,6 +18969,70 @@
 			(project ""
 				(path "/1faca576-7eeb-4809-bbb6-e9f31ebe8a5e"
 					(reference "#PWR051")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 290.83 161.29 0)
+		(unit 1)
+		(exclude_from_sim yes)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ad695784-2cd7-4e7e-af76-ad3e3e86835f")
+		(property "Reference" "H3"
+			(at 293.37 160.0199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 293.37 162.5599 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_4.3mm_M4"
+			(at 290.83 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 290.83 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 290.83 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "bitbot"
+				(path "/1faca576-7eeb-4809-bbb6-e9f31ebe8a5e"
+					(reference "H3")
 					(unit 1)
 				)
 			)
@@ -19420,6 +19231,93 @@
 			(project "bitbot"
 				(path "/1faca576-7eeb-4809-bbb6-e9f31ebe8a5e"
 					(reference "#PWR042")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x08")
+		(at 283.21 114.3 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b1445c74-a60b-45a4-aca6-5c5dd238fc55")
+		(property "Reference" "J9"
+			(at 279.4 113.03 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x08"
+			(at 276.86 113.03 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
+			(at 283.21 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 283.21 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 283.21 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "3"
+			(uuid "250766ad-8a53-45fd-8670-fd63253f9392")
+		)
+		(pin "2"
+			(uuid "d0c35dd1-a3e1-4777-a9b7-1fad4bb0164e")
+		)
+		(pin "5"
+			(uuid "258ed745-c08e-47f4-8c18-ffbd8eeafed2")
+		)
+		(pin "6"
+			(uuid "ac355eb5-55ac-4c2a-9f98-6d8c83df0899")
+		)
+		(pin "7"
+			(uuid "23cfab58-7596-4711-b215-5fab20fc02fa")
+		)
+		(pin "4"
+			(uuid "0c1d65c3-e8bb-4183-a9a9-6dbee7b09962")
+		)
+		(pin "1"
+			(uuid "d40636b2-703c-4c34-8b03-86aefb4ec75b")
+		)
+		(pin "8"
+			(uuid "85ee52e2-0c71-4163-b371-e00363dec455")
+		)
+		(instances
+			(project "bitbot"
+				(path "/1faca576-7eeb-4809-bbb6-e9f31ebe8a5e"
+					(reference "J9")
 					(unit 1)
 				)
 			)
@@ -19653,7 +19551,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "VIN"
 			(at 207.01 195.58 0)
 			(effects
 				(font
@@ -19726,7 +19624,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
 			(at 49.53 252.73 0)
 			(effects
 				(font
@@ -20482,12 +20380,13 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5V"
-			(at 38.1 27.94 0)
+		(property "Value" "VIN"
+			(at 40.64 31.7499 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -20711,7 +20610,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
 			(at 49.53 231.14 0)
 			(effects
 				(font
@@ -21085,6 +20984,70 @@
 		)
 	)
 	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 311.15 154.94 0)
+		(unit 1)
+		(exclude_from_sim yes)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e24d0bdc-b82b-488c-926b-1af71e0671cf")
+		(property "Reference" "H1"
+			(at 313.69 153.6699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 313.69 156.2099 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_4.3mm_M4"
+			(at 311.15 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 311.15 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 311.15 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project ""
+				(path "/1faca576-7eeb-4809-bbb6-e9f31ebe8a5e"
+					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "TS-1088-AR02016:TS-1088-AR02016")
 		(at 49.53 92.71 270)
 		(unit 1)
@@ -21310,7 +21273,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
 			(at 49.53 220.98 0)
 			(effects
 				(font
@@ -21487,71 +21450,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Mechanical:MountingHole_Pad_MP")
-		(at 144.78 165.1 90)
-		(unit 1)
-		(exclude_from_sim yes)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "efa89b8b-521e-4b69-98d2-38288ce90898")
-		(property "Reference" "H3"
-			(at 143.51 161.544 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MountingHole_Pad_MP"
-			(at 143.51 161.29 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.5mm_Pad"
-			(at 144.78 165.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 144.78 165.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole with connection as pad named MP"
-			(at 144.78 165.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "MP"
-			(uuid "a5b30c80-52b8-40bc-81e6-92b02cf1b660")
-		)
-		(instances
-			(project "bitbot"
-				(path "/1faca576-7eeb-4809-bbb6-e9f31ebe8a5e"
-					(reference "H3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 82.55 48.26 0)
 		(unit 1)
@@ -21695,6 +21593,70 @@
 		)
 	)
 	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 311.15 161.29 0)
+		(unit 1)
+		(exclude_from_sim yes)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f4bcb284-a60b-432d-b8f2-0acb9532dec6")
+		(property "Reference" "H4"
+			(at 313.69 160.0199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 313.69 162.5599 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_4.3mm_M4"
+			(at 311.15 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 311.15 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 311.15 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "bitbot"
+				(path "/1faca576-7eeb-4809-bbb6-e9f31ebe8a5e"
+					(reference "H4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+1V8")
 		(at 139.7 31.75 0)
 		(unit 1)
@@ -21832,71 +21794,6 @@
 			(project "bitbot"
 				(path "/1faca576-7eeb-4809-bbb6-e9f31ebe8a5e"
 					(reference "R8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole_Pad_MP")
-		(at 144.78 148.59 90)
-		(unit 1)
-		(exclude_from_sim yes)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "ffbc025c-92ad-449d-9734-3024ae4f69f1")
-		(property "Reference" "H1"
-			(at 143.51 145.034 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MountingHole_Pad_MP"
-			(at 143.51 144.78 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.5mm_Pad"
-			(at 144.78 148.59 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 144.78 148.59 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole with connection as pad named MP"
-			(at 144.78 148.59 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "MP"
-			(uuid "b8fa3d0c-4d55-4bc5-bfbd-5a0703e931d9")
-		)
-		(instances
-			(project ""
-				(path "/1faca576-7eeb-4809-bbb6-e9f31ebe8a5e"
-					(reference "H1")
 					(unit 1)
 				)
 			)
